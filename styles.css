@@ -11,3 +11,23 @@ img{max-width:100%;height:auto}
 
 /* Citáty */
 .random-quote,.quote-card{background:#fffdf7;border:1px solid var(--line);padding:clamp(1rem,3vw,2rem);margin:1rem 0}.random-quote{border-top:4px solid var(--accent)}.quote-group{margin:2.5rem 0}.quote-group h2{font-size:1.65rem}.quote-card blockquote,.random-quote blockquote{margin:0 0 1rem;padding-left:1rem;border-left:3px solid var(--accent)}.quote-card blockquote p:last-child{margin-bottom:0}.quote-links{display:flex;flex-wrap:wrap;gap:1rem}.quote-card:target{outline:2px solid var(--accent);outline-offset:3px}.random-quote button{border:0;cursor:pointer}.random-quote button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Články a úvahy */
+.article-intro{margin:0 0 1rem}
+.article-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;margin:1.25rem 0 2.5rem}
+.article-card{display:flex;flex-direction:column;min-width:0;background:#fffdf7;border:1px solid var(--line);padding:clamp(1.15rem,3vw,1.9rem);overflow-wrap:break-word}
+.article-card:target{outline:2px solid var(--accent);outline-offset:3px}
+.article-card h2{font-size:clamp(1.4rem,3vw,1.85rem);margin:.35rem 0 .65rem}
+.article-card h2 a{color:var(--ink);text-decoration:none}
+.article-card h2 a:hover{color:var(--accent);text-decoration:underline}
+.article-card .article-meta{margin:0;color:var(--muted)}
+.article-subtitle{color:var(--accent);font-style:italic;line-height:1.35;margin:0 0 .7rem}
+.article-excerpt{font-size:1.12rem;line-height:1.6;margin:0 0 1.15rem}
+.article-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem;margin-top:auto;font-size:1rem}
+.article-featured{grid-column:1/-1;border-top:4px solid var(--accent)}
+.article-featured h2{font-size:clamp(1.8rem,4vw,2.4rem)}
+.article-featured .article-excerpt{max-width:760px}
+.home-articles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-articles .small{margin-bottom:.55rem}
+@media(max-width:650px){.article-grid,.home-articles{grid-template-columns:minmax(0,1fr)}}
+@media print{#article-filter{display:none!important}.article-grid{display:block}.article-card{break-inside:avoid;margin:0 0 1rem}}

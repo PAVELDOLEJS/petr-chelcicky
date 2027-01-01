@@ -129,7 +129,7 @@
     </header>
     <main class="wrap" id="obsah">
       <div class="page-heading"><h1>Digitální edice</h1></div>
-      <section class="section">
+      <section class="section" id="pruvodce">
         <p>
           Všech 14 dosud zveřejněných digitálních edic. Texty jsou doplněny
           úvody, edičními poznámkami, biblickými odkazy a vysvětlivkami.
@@ -671,6 +671,36 @@
       form.addEventListener("input", filter);
       form.addEventListener("reset", () => setTimeout(filter, 0));
       form.addEventListener("submit", (e) => e.preventDefault());
+      const params = new URLSearchParams(window.location.search);
+
+      const temaPodleZajmu = {
+        kristus: "kristus",
+        zkousky: "zápas",
+        svedomi: "víra",
+        jednani: "kristus",
+        navrat: "víra",
+        klam: "pravda"
+      };
+
+      const temaPodleOdkazu = {
+        "vira-spasa": "víra"
+      };
+
+      const vybraneTema =
+        temaPodleZajmu[params.get("zajem")] ||
+        temaPodleOdkazu[params.get("tema")];
+
+      const tematickyFiltr = document.querySelector("#tema");
+
+      if (
+        vybraneTema &&
+        [...tematickyFiltr.options].some(
+          (option) => option.value === vybraneTema
+        )
+      ) {
+        tematickyFiltr.value = vybraneTema;
+      }
+
       form.hidden = false;
       filter();
     </script>
